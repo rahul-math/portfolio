@@ -62,7 +62,7 @@ export default function About() {
         >
           {/* Bio block (8 Cols) */}
           <motion.div variants={itemVariants} className="lg:col-span-8">
-            <Card className="h-full flex flex-col justify-between" glowColor="blue">
+            <Card glowColor="blue">
               <div>
                 <h3 className="text-xl md:text-2xl font-bold font-display text-white mb-6 flex items-center gap-3">
                   <Brain size={22} className="text-accent-blue" />
