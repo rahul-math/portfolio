@@ -258,19 +258,48 @@ export default function ResumePage() {
               <h2 className="text-sm font-bold uppercase tracking-wider text-accent-blue print:text-blue-700 mb-3 font-display">
                 Education
               </h2>
-              <div className="text-xs text-text-secondary print:text-neutral-700 font-sans space-y-1">
-                <p className="font-bold text-white print:text-black">
-                  Bachelor of Engineering
-                </p>
-                <p className="italic">
-                  Computer Science (AI & ML)
-                </p>
-                <p>
-                  BLDEA&apos;s Dr. Halakatti College of Engineering & Tech
-                </p>
-                <p className="text-accent-purple print:text-purple-700 font-semibold mt-1">
-                  2022 – 2026
-                </p>
+              <div className="space-y-4 text-xs text-text-secondary print:text-neutral-700 font-sans">
+                {/* B.E. */}
+                <div className="space-y-0.5">
+                  <p className="font-bold text-white print:text-black">
+                    Bachelor of Engineering
+                  </p>
+                  <p className="italic">
+                    Computer Science (AI & ML)
+                  </p>
+                  <p>
+                    BLDEA&apos;s Dr. Halakatti College of Engineering & Tech
+                  </p>
+                  <p className="text-accent-purple print:text-purple-700 font-semibold mt-0.5">
+                    2022 – 2026
+                  </p>
+                </div>
+
+                {/* PUC */}
+                <div className="space-y-0.5">
+                  <p className="font-bold text-white print:text-black">
+                    PUC (PCMB) – 92.16%
+                  </p>
+                  <p>
+                    Excellent PU Science College, Vijayapura
+                  </p>
+                  <p className="text-accent-purple print:text-purple-700 font-semibold mt-0.5">
+                    2020 – 2022
+                  </p>
+                </div>
+
+                {/* 10th */}
+                <div className="space-y-0.5">
+                  <p className="font-bold text-white print:text-black">
+                    10th Grade – 88.96%
+                  </p>
+                  <p>
+                    Seva Academy, Vijayapura
+                  </p>
+                  <p className="text-accent-purple print:text-purple-700 font-semibold mt-0.5">
+                    2019 – 2020
+                  </p>
+                </div>
               </div>
             </section>
 

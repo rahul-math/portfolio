@@ -96,16 +96,52 @@ export default function About() {
             {/* Education Card */}
             <Card glowColor="purple">
               <GraduationCap size={28} className="text-accent-purple mb-4 animate-float-medium" />
-              <h4 className="text-base font-bold font-display text-white mb-2">Education</h4>
-              <p className="text-sm font-semibold text-white mb-1">
-                B.E. in Computer Science Engineering (AI & ML)
-              </p>
-              <p className="text-xs text-text-secondary">
-                BLDEA&apos;s College of Engineering & Technology
-              </p>
-              <p className="text-xs text-accent-purple font-semibold mt-3">
-                Graduating Class of 2022 – 2026
-              </p>
+              <h4 className="text-base font-bold font-display text-white mb-3">Education</h4>
+              
+              <div className="space-y-4">
+                {/* B.E. */}
+                <div>
+                  <p className="text-sm font-semibold text-white">
+                    B.E. in Computer Science Engineering (AI & ML)
+                  </p>
+                  <p className="text-xs text-text-secondary">
+                    BLDEA&apos;s College of Engineering & Technology
+                  </p>
+                  <p className="text-xs text-accent-purple font-semibold mt-1">
+                    2022 – 2026
+                  </p>
+                </div>
+                
+                <div className="h-[1px] bg-white/5" />
+                
+                {/* PUC */}
+                <div>
+                  <p className="text-sm font-semibold text-white">
+                    PUC (PCMB) – 92.16%
+                  </p>
+                  <p className="text-xs text-text-secondary">
+                    Excellent PU Science College, Vijayapura
+                  </p>
+                  <p className="text-xs text-accent-purple font-semibold mt-1">
+                    2020 – 2022
+                  </p>
+                </div>
+                
+                <div className="h-[1px] bg-white/5" />
+                
+                {/* 10th */}
+                <div>
+                  <p className="text-sm font-semibold text-white">
+                    10th Grade – 88.96%
+                  </p>
+                  <p className="text-xs text-text-secondary">
+                    Seva Academy, Vijayapura
+                  </p>
+                  <p className="text-xs text-accent-purple font-semibold mt-1">
+                    2019 – 2020
+                  </p>
+                </div>
+              </div>
             </Card>
 
             {/* Quick Metrics */}
