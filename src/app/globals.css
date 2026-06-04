@@ -1,26 +1,335 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-inter), sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
+  
+  --color-bg-dark: #0A0A0A;
+  --color-surface-dark: #111111;
+  --color-accent-blue: #10B981;
+  --color-accent-purple: #06B6D4;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A1A1AA;
+  
+  --animate-float-slow: float-slow 8s ease-in-out infinite;
+  --animate-float-medium: float-medium 6s ease-in-out infinite;
+  --animate-float-fast: float-fast 4s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 4s ease-in-out infinite;
+  --animate-border-glow: border-glow 4s linear infinite;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(2deg); }
   }
+  @keyframes float-medium {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-2deg); }
+  }
+  @keyframes float-fast {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 15px rgba(16, 185, 129, 0.2)); }
+    50% { opacity: 0.8; filter: drop-shadow(0 0 30px rgba(6, 182, 212, 0.4)); }
+  }
+  @keyframes border-glow {
+    0%, 100% { border-color: rgba(16, 185, 129, 0.2); }
+    50% { border-color: rgba(6, 182, 212, 0.4); }
+  }
+}
+
+:root {
+  --background: #0A0A0A;
+  --foreground: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
 }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 10, 0.3);
+  backdrop-filter: blur(8px);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.25), rgba(6, 182, 212, 0.25));
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.65), rgba(6, 182, 212, 0.65));
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(17, 17, 17, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  background: rgba(22, 22, 26, 0.8);
+  border-color: rgba(16, 185, 129, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.15), 0 0 0 1px rgba(16, 185, 129, 0.1) inset;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #FFFFFF 30%, #A1A1AA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, #10B981 0%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle 800px at var(--mouse-x, 0) var(--mouse-y, 0), rgba(16, 185, 129, 0.08), transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- Light Theme Adaptations --- */
+
+.light-theme {
+  --background: #F4F4F5;
+  --foreground: #09090B;
+  --color-bg-dark: #F4F4F5;
+  --color-surface-dark: #E4E4E7;
+  --color-text-primary: #09090B;
+  --color-text-secondary: #52525B;
+}
+
+/* Scrollbar adjustment for light mode */
+.light-theme::-webkit-scrollbar-track {
+  background: rgba(244, 244, 245, 0.3);
+  backdrop-filter: blur(8px);
+}
+.light-theme::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2)) !important;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.light-theme::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, rgba(16, 185, 129, 0.55), rgba(6, 182, 212, 0.55)) !important;
+}
+
+/* Force light mode background colors on black panels */
+.light-theme .bg-bg-dark\/80 {
+  background-color: rgba(244, 244, 245, 0.8) !important;
+}
+.light-theme .bg-bg-dark\/95 {
+  background-color: rgba(244, 244, 245, 0.95) !important;
+}
+
+/* Adjust Canvas visual opacity in light theme */
+.light-theme canvas {
+  opacity: 0.15 !important;
+}
+
+/* Text color transformations for light mode */
+.light-theme .text-white,
+.light-theme h1,
+.light-theme h2,
+.light-theme h3,
+.light-theme h4,
+.light-theme .text-text-primary {
+  color: #09090B !important;
+}
+
+.light-theme .text-text-secondary {
+  color: #52525B !important;
+}
+
+/* Fix for opacity classes in light theme footer */
+.light-theme .text-text-secondary\/60 {
+  color: rgba(82, 82, 91, 0.75) !important;
+}
+
+.light-theme .text-text-secondary\/50 {
+  color: rgba(82, 82, 91, 0.65) !important;
+}
+
+.light-theme .text-blue-300,
+.light-theme .text-blue-400,
+.light-theme .text-emerald-300,
+.light-theme .text-emerald-400,
+.light-theme .text-accent-blue {
+  color: #047857 !important; /* Darker emerald for visibility */
+}
+
+/* Invert gradient header text fallback if clip-text doesn't show */
+.light-theme .text-gradient {
+  background: linear-gradient(135deg, #09090B 30%, #52525B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Card Surface conversions */
+.light-theme .glass,
+.light-theme .glass-card,
+.light-theme .bg-surface-dark\/40,
+.light-theme .bg-surface-dark\/20,
+.light-theme .bg-surface-dark\/10 {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(9, 9, 11, 0.08) !important;
+  color: #09090B !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(9, 9, 11, 0.03) inset !important;
+}
+
+.light-theme .glass-card:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  box-shadow: 0 15px 40px -15px rgba(16, 185, 129, 0.1), 0 0 0 1px rgba(16, 185, 129, 0.1) inset !important;
+}
+
+/* Border utilities */
+.light-theme .border-white\/5 {
+  border-color: rgba(9, 9, 11, 0.08) !important;
+}
+.light-theme .border-white\/10 {
+  border-color: rgba(9, 9, 11, 0.15) !important;
+}
+
+/* Background pill/badges graying */
+.light-theme .bg-white\/5 {
+  background-color: rgba(9, 9, 11, 0.05) !important;
+}
+.light-theme .bg-white\/10 {
+  background-color: rgba(9, 9, 11, 0.08) !important;
+}
+.light-theme .bg-white\/15 {
+  background-color: rgba(9, 9, 11, 0.12) !important;
+}
+
+/* Button style adjustments */
+.light-theme .bg-white {
+  background-color: #09090B !important;
+  color: #FFFFFF !important;
+  border-color: rgba(9, 9, 11, 0.1) !important;
+}
+.light-theme .bg-white:hover {
+  background-color: rgba(9, 9, 11, 0.9) !important;
+}
+.light-theme .text-black {
+  color: #FFFFFF !important;
+}
+
+/* Prevent inverting dark mockups inside project screens (we want terminals dark) */
+.light-theme .bg-slate-950,
+.light-theme .bg-slate-950 * {
+  color: revert !important;
+  background-color: revert !important;
+  border-color: revert !important;
+}
+
+/* Beehive / Hexagonal Grid Styles */
+.clip-hex {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.beehive-grid {
+  display: grid;
+  justify-content: center;
+  --hex-w: 96px;
+  --hex-h: 80px;
+  grid-template-columns: repeat(var(--grid-cols), calc(var(--hex-w) / 2));
+  grid-auto-rows: calc(var(--hex-h) * 0.75);
+  gap: 12px 6px;
+}
+
+@media (min-width: 640px) {
+  .beehive-grid {
+    --hex-w: 112px;
+    --hex-h: 96px;
+    gap: 16px 8px;
+  }
+}
+
+.hex-border {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+.light-theme .hex-border {
+  background: linear-gradient(135deg, rgba(9, 9, 11, 0.15) 0%, rgba(9, 9, 11, 0.06) 100%) !important;
+}
+
+.hex-cell {
+  background-color: rgba(17, 17, 17, 0.85);
+  transition: all 0.3s ease;
+}
+
+.light-theme .hex-cell {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.light-theme .hex-cell span {
+  color: #09090B !important;
+}
+
+.light-theme .hex-cell svg {
+  color: #52525B !important;
+}
+
+.light-theme .group:hover .hex-cell svg {
+  color: #047857 !important;
+}
+
+/* CRT scanline filters for Retro-Futuristic CLI Console */
+.crt-screen::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+@keyframes text-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: #10B981;
+  animation: text-blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+

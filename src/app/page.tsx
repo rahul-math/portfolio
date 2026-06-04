@@ -1,102 +1,60 @@
-import Image from "next/image";
+"use client";
+
+import React from "react";
+import Navbar from "@/components/Sections/Navbar";
+import Hero from "@/components/Sections/Hero";
+import About from "@/components/Sections/About";
+import Skills from "@/components/Sections/Skills";
+import Experience from "@/components/Sections/Experience";
+import Projects from "@/components/Sections/Projects";
+import Certifications from "@/components/Sections/Certifications";
+import Contact from "@/components/Sections/Contact";
+import NeuralNetwork from "@/components/Background/NeuralNetwork";
+import CustomCursor from "@/components/UI/CustomCursor";
+import BackToTop from "@/components/UI/BackToTop";
+import TerminalConsole from "@/components/UI/TerminalConsole";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="relative min-h-screen overflow-x-hidden selection:bg-accent-blue/30 selection:text-white">
+      {/* Background Interactive Nodes */}
+      <NeuralNetwork />
+      
+      {/* Spotlight Glow Underlay */}
+      <CustomCursor />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      {/* Floating Back to Top Button */}
+      <BackToTop />
+
+      {/* Retro-Futuristic Terminal CLI Console */}
+      <TerminalConsole />
+
+      {/* Navigation Header */}
+      <Navbar />
+
+      {/* Main Sections */}
+      <main className="relative z-10">
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Certifications />
+        <Contact />
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="relative z-10 border-t border-white/5 bg-black/40 backdrop-blur-md py-12 px-6 md:px-12 text-center text-xs text-text-secondary">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col sm:items-start gap-1">
+            <p className="font-bold text-white font-display tracking-wider">RAHUL S MATH</p>
+            <p className="text-text-secondary/60">AI Engineer &amp; Full-Stack AI Developer</p>
+          </div>
+          <div className="text-center sm:text-right text-[11px] space-y-1 text-text-secondary/50">
+            <p>© {new Date().getFullYear()} Rahul S Math. All rights reserved.</p>
+            <p>Built with Next.js 15, React 19, TypeScript &amp; Framer Motion.</p>
+          </div>
+        </div>
       </footer>
     </div>
   );
