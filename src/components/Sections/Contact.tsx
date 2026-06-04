@@ -32,20 +32,56 @@ export default function Contact() {
     { Icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/rahul-s-math", color: "hover:text-purple-400" },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
 
     setIsSubmitting(true);
-    // Simulate API request
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
+    setIsSuccess(false);
+
+    try {
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "";
+      console.log("Web3Forms Form Submission - Key Loaded:", accessKey ? "YES" : "NO");
       
-      // Reset success notice after 5 seconds
-      setTimeout(() => setIsSuccess(false), 5000);
-    }, 1500);
+      if (!accessKey || accessKey === "YOUR_FREE_KEY_HERE" || accessKey === "") {
+        alert("Please configure your Web3Forms access key in your local environment variables.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject || "Contact Form Submission - Portfolio",
+          message: formData.message,
+          from_name: "Portfolio Contact Form",
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setIsSuccess(true);
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        // Reset success notice after 5 seconds
+        setTimeout(() => setIsSuccess(false), 5000);
+      } else {
+        console.error("Web3Forms Submission Error:", result);
+        alert(result.message || "Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      console.error("Network Error:", error);
+      alert("An error occurred. Please check your internet connection.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
